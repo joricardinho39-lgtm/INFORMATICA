@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page-title">História da Informática - Uma Jornada do Ábaco à Era Digital</title>
+  <style>
+    :root {
+      --primary-color: #00f0ff;
+      --accent-color: #7000ff;
+      --bg-glass: rgba(15, 23, 42, 0.85);
+      --border-glow: rgba(0, 240, 255, 0.3);
+      --text-color: #f1f5f9;
+      --body-bg: #030712;
+      --header-bg: rgba(3, 7, 18, 0.85);
+      --details-bg: rgba(15, 23, 42, 0.6);
+      --card-p-color: #cbd5e1;
+      --footer-bg: rgba(3, 7, 18, 0.9);
+      --letter-cell-bg: rgba(30, 41, 59, 0.8);
+      --quiz-btn-bg: rgba(30, 41, 59, 0.8);
+      --word-item-bg: rgba(255, 255, 255, 0.1);
+      --galaxy-overlay-1: rgba(3, 7, 18, 0.75);
+      --galaxy-overlay-2: rgba(3, 7, 18, 0.85);
+    }
+
+    /* Tema Claro */
+    .light-theme {
+      --primary-color: #0077cc;
+      --accent-color: #6200ee;
+      --bg-glass: rgba(255, 255, 255, 0.85);
+      --border-glow: rgba(0, 119, 204, 0.3);
+      --text-color: #1e293b;
+      --body-bg: #f8fafc;
+      --header-bg: rgba(241, 245, 249, 0.85);
+      --details-bg: rgba(241, 245, 249, 0.9);
+      --card-p-color: #334155;
+      --footer-bg: rgba(241, 245, 249, 0.9);
+      --letter-cell-bg: rgba(226, 232, 240, 0.9);
+      --quiz-btn-bg: rgba(226, 232, 240, 0.9);
+      --word-item-bg: rgba(0, 0, 0, 0.08);
+      --galaxy-overlay-1: rgba(248, 250, 252, 0.85);
+      --galaxy-overlay-2: rgba(248, 250, 252, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      color: var(--text-color);
+      background-color: var(--body-bg);
+      background-image: 
+        linear-gradient(var(--galaxy-overlay-1), var(--galaxy-overlay-2)),
+        url('https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT8UHyyaXJiZXmDUodyAB_wZ9z-k7PynnQKIU0nwCDvsmIGwLx654h0-F4lBLsQ3DQ_RDDGadTa5vpjZ8Y'),
+        url('https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcR-ozQctrDazLL32x54Unloy9nEZFSD0sresj-hbUouV5KGrF5PvHGpLpy6BgOO_kTtOiFqOusdzFaWfl8');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    header {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      background: var(--header-bg);
+      border-bottom: 2px solid var(--primary-color);
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+      position: relative;
+    }
+
+    .top-controls {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .control-btn {
+      background: rgba(112, 0, 255, 0.3);
+      border: 1px solid var(--accent-color);
+      color: var(--text-color);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+
+    .control-btn:hover {
+      background: var(--accent-color);
+      color: #fff;
+      box-shadow: 0 0 10px var(--accent-color);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #94a3b8;
+    }
+
+    .author-badge {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.4rem 1.2rem;
+      background: rgba(112, 0, 255, 0.3);
+      border: 1px solid var(--accent-color);
+      border-radius: 20px;
+      font-size: 0.95rem;
+      color: var(--text-color);
+    }
+
+    .main-container {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      flex: 1;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .module-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .module-card:hover {
+      border-color: var(--primary-color);
+    }
+
+    .module-title {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .person-img {
+      width: 85%;
+      height: 280px;
+      object-fit: contain;
+      background-color: rgba(0, 0, 0, 0.2);
+      display: block;
+      margin: 1rem auto;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .module-card p {
+      line-height: 1.6;
+      color: var(--card-p-color);
+      margin-bottom: 0.8rem;
+    }
+
+    .toggle-details-btn {
+      background: linear-gradient(90deg, var(--accent-color), #4c1d95);
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin-top: 0.5rem;
+    }
+
+    .toggle-details-btn:hover {
+      box-shadow: 0 0 12px var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    .module-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+      background: var(--details-bg);
+      border-left: 3px solid var(--primary-color);
+      padding: 0 1rem;
+      margin-top: 0.5rem;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .module-details.open {
+      max-height: 1000px;
+      transition: max-height 1s ease-in-out;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .game-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-glow);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-card h2 {
+      font-size: 1.5rem;
+      color: #a855f7;
+      text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .word-search-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      margin: 1rem 0;
+      user-select: none;
+    }
+
+    .letter-cell {
+      aspect-ratio: 1;
+      background: var(--letter-cell-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .letter-cell:hover {
+      background: var(--accent-color);
+      color: #fff;
+    }
+
+    .letter-cell.selected {
+      background: var(--primary-color);
+      color: #000;
+      box-shadow: 0 0 8px var(--primary-color);
+    }
+
+    .letter-cell.found {
+      background: #10b981;
+      color: #fff;
+    }
+
+    .word-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .word-item {
+      padding: 0.3rem 0.8rem;
+      background: var(--word-item-bg);
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .word-item.found {
+      text-decoration: line-through;
+      background: #10b981;
+      color: #000;
+      font-weight: bold;
+    }
+
+    .quiz-progress {
+      font-size: 0.9rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+
+    .quiz-question-text {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      color: var(--text-color);
+      min-height: 50px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .quiz-btn {
+      padding: 0.8rem;
+      background: var(--quiz-btn-bg);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      color: var(--text-color);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .quiz-btn:hover:not(:disabled) {
+      background: rgba(112, 0, 255, 0.3);
+      border-color: var(--accent-color);
+    }
+
+    .quiz-btn.correct {
+      background: rgba(16, 185, 129, 0.4) !important;
+      border-color: #10b981 !important;
+      font-weight: bold;
+    }
+
+    .quiz-btn.wrong {
+      background: rgba(239, 68, 68, 0.4) !important;
+      border-color: #ef4444 !important;
+    }
+
+    .next-btn {
+      display: none;
+      margin-top: 1.2rem;
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--primary-color);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .next-btn:hover {
+      box-shadow: 0 0 15px var(--primary-color);
+    }
+
+    #quiz-result-box {
+      text-align: center;
+      display: none;
+      padding: 1.5rem;
+    }
+
+    #quiz-result-box h3 {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-bottom: 0.5rem;
+    }
+
+    .restart-btn {
+      margin-top: 1rem;
+      padding: 0.7rem 1.5rem;
+      background: var(--accent-color);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--border-glow);
+      margin-top: 2rem;
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    footer strong {
+      color: var(--primary-color);
+    }
+
+    @media (max-width: 900px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-controls">
+      <button class="control-btn" id="theme-toggle-btn" onclick="toggleTheme()">☀️ Modo Claro</button>
+      <button class="control-btn" id="lang-toggle-btn" onclick="toggleLanguage()">🇬🇧 English</button>
+    </div>
+    <h1 data-i18n="main-title">História da Informática</h1>
+    <p data-i18n="main-subtitle">Do Ábaco aos Grandes Pioneiros da Era Digital e das Conexões Globais</p>
+    <div class="author-badge">
+      <span data-i18n="author-prefix">👨‍💻 Responsável pela criação:</span> <strong>João Henrique Gonsavel da Silva Ricardo</strong>
+    </div>
+  </header>
+
+  <div class="main-container">
+
+    <!-- LADO ESQUERDO: MÓDULOS DE CONTEÚDO -->
+    <div class="left-column">
+
+      <!-- Módulo 1 -->
+      <section class="module-card">
+        <h2 class="module-title" data-i18n="mod1-title">Módulo 1: O Pai do Computador</h2>
+        <p><strong data-i18n="mod1-name">Charles Babbage (1791 – 1871)</strong> <span data-i18n="mod1-text">projetou o Motor Diferencial e o Motor Analítico. Suas ideias estabeleceram as bases da arquitetura computacional moderna.</span></p>
+        <img class="person-img" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcT4uqZ3hxVzcRFs7Fdi94v0pQvNSIHIPv47m0ryk1ogYtYDf6FeYedDKTC3eQWNIRvdUIcMGQjSlxiVmuo" alt="Charles Babbage">
+        
+        <button class="toggle-details-btn" onclick="toggleDetails('det-1')" data-i18n="read-history-btn">📖 Ler história completa</button>
+        <div class="module-details" id="det-1">
+          <p data-i18n="mod1-det1">Charles Babbage foi um matemático e inventor britânico. Frustrado com os frequentes erros humanos no cálculo de tabelas matemáticas manuais, concebeu o <strong>Motor Diferencial</strong> para automatizar esses cálculos usando engrenagens.</p>
+          <p data-i18n="mod1-det2">Mais tarde, idealizou o <strong>Motor Analítico</strong>, considerado o verdadeiro ancestral do computador. Esta máquina incluía uma Unidade Central de Processamento (o "Moinho"), memória (o "Armazém"), entrada de dados por cartões perfurados e capacidade de saída impressa.</p>
+        </div>
+      </section>
+
+      <!-- Módulo 2 -->
+      <section class="module-card">
+        <h2 class="module-title" data-i18n="mod2-title">Módulo 2: A Primeira Programadora</h2>
+        <p><strong data-i18n="mod2-name">Ada Lovelace (1815 – 1852)</strong> <span data-i18n="mod2-text">escreveu o primeiro algoritmo da história projetado para ser executado por uma máquina mecânica.</span></p>
+        <img class="person-img" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcQ01uOLVmqLy_A9An9PAeLfZEEOTaE1Usc7HiJ-5theiRWi3Q9Jljm2EKY87TKITOHvP27ayHEIFM8kKTk" alt="Ada Lovelace">
+        
+        <button class="toggle-details-btn" onclick="toggleDetails('det-2')" data-i18n="read-history-btn">📖 Ler história completa</button>
+        <div class="module-details" id="det-2">
+          <p data-i18n="mod2-det1">Ada Lovelace foi uma matemática e escritora inglesa. Ao traduzir um artigo científico sobre o Motor Analítico de Babbage, acrescentou notas explicativas vastíssimas. Entre essas notas estava o <strong>Algoritmo das Aberturas de Bernoulli</strong>, o primeiro programa de computador do mundo.</p>
+          <p data-i18n="mod2-det2">Ela percebeu algo revolucionário para a época: que a máquina não serviria apenas para calcular números, mas poderia manipular qualquer símbolo, como notas musicais ou gráficos, antecipando a multimídia moderna.</p>
+        </div>
+      </section>
+
+      <!-- Módulo 3 -->
+      <section class="module-card">
+        <h2 class="module-title" data-i18n="mod3-title">Módulo 3: O Pai da Ciência da Computação</h2>
+        <p><strong data-i18n="mod3-name">Alan Turing (1912 – 1954)</strong> <span data-i18n="mod3-text">formalizou os conceitos de algoritmo e inteligência artificial através da Máquina Teórica de Turing.</span></p>
+        <img class="person-img" src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Alan_Turing_%281951%29.jpg" alt="Alan Turing">
+        
+        <button class="toggle-details-btn" onclick="toggleDetails('det-3')" data-i18n="read-history-btn">📖 Ler história completa</button>
+        <div class="module-details" id="det-3">
+          <p data-i18n="mod3-det1">Alan Turing foi um matemático britânico genial. Durante a Segunda Guerra Mundial, trabalhou no centro secreto de Bletchley Park e desenvolveu a máquina eletromecânica "Bombe", responsável por decifrar os códigos da máquina nazista <strong>Enigma</strong>, salvando milhões de vidas.</p>
+          <p data-i18n="mod3-det2">Turing propôs o famoso "Teste de Turing" para avaliar se uma máquina pode exibir comportamento inteligente equivalente ao humano. É considerado universalmente o pai da Ciência da Computação Teórica.</p>
+        </div>
+      </section>
+
+      <!-- Módulo 4 -->
+      <section class="module-card">
+        <h2 class="module-title" data-i18n="mod4-title">Módulo 4: A Era dos Gigantes Eletrônicos</h2>
+        <p><span data-i18n="mod4-text-pre">O</span> <strong data-i18n="mod4-name">ENIAC (1945)</strong> <span data-i18n="mod4-text-post">inaugurou a era dos computadores eletrônicos de grande escala programáveis.</span></p>
+        <img class="person-img" src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcSD1XAqp7OTI6-YE765RbSzNG6EMdydhZpLDvpj6t6h8OD3GdAJc6o8S-LmOgO_li2xt1IVqji_CKM-35Q" alt="Computador ENIAC">
+        
+        <button class="toggle-details-btn" onclick="toggleDetails('det-4')" data-i18n="read-history-btn">📖 Ler história completa</button>
+        <div class="module-details" id="det-4">
+          <p data-i18n="mod4-det1">O ENIAC (Electronic Numerical Integrator and Computer) foi construído pelos cientistas John Mauchly e J. Presper Eckert na Universidade da Pensilvânia para o Exército dos EUA.</p>
+          <p data-i18n="mod4-det2">Tinha dimensões colossais: pesava 30 toneladas, ocupava um espaço de 167m² e utilizava cerca de 17.468 válvulas termiônicas. O trabalho de programação do ENIAC era realizado manualmente mudando de posição cabos e chaves por uma equipe pioneira de seis mulheres matemáticas.</p>
+        </div>
+      </section>
+
+      <!-- Módulo 5 -->
+      <section class="module-card">
+        <h2 class="module-title" data-i18n="mod5-title">Módulo 5: Linguagens Modernas & Bugs</h2>
+        <p><strong data-i18n="mod5-name">Grace Hopper (1906 – 1992)</strong> <span data-i18n="mod5-text">criou o primeiro compilador e popularizou os termos "Bug" e "Debugging".</span></p>
+        <img class="person-img" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRGIR0DWXoo_kN9-bxUNqVFYsrTm_IuvPUmlaj3xqMJmrkHpJStv9cTa_vwPfc5gvhsPxiXDpv7BVsdQwg" alt="Grace Hopper">
+        
+        <button class="toggle-details-btn" onclick="toggleDetails('det-5')" data-i18n="read-history-btn">📖 Ler história completa</button>
+        <div class="module-details" id="det-5">
+          <p data-i18n="mod5-det1">Grace Hopper foi contra-almirante da Marinha norte-americana e cientista da computação. Ela acreditava que linguagens de programação deveriam ser escritas em termos similares ao inglês, e não em código de máquina numérico.</p>
+          <p data-i18n="mod5-det2">Ela criou o primeiro compilador (A-0) e ajudou a desenvolver o <strong>COBOL</strong>, uma das linguagens comerciais mais usadas da história. Certo dia, removeu uma mariposa física que havia entrado no computador Mark II, colou-a no diário de bordo e documentou o primeiro "bug" real.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- LADO DIREITO: INTERATIVIDADE (CAÇA-PALAVRAS E QUIZ) -->
+    <div class="right-column">
+
+      <!-- CAÇA-PALAVRAS -->
+      <section class="game-card">
+        <h2 data-i18n="game1-title">🧩 Caça-Palavras da Informática</h2>
+        <p style="font-size:0.9rem; text-align:center; color:var(--card-p-color);" data-i18n="game1-subtitle">Clique nas letras para marcar os nomes dos pioneiros.</p>
+        
+        <div class="word-search-grid" id="ws-grid"></div>
+
+        <div class="word-list">
+          <span class="word-item" id="w-TURING">TURING</span>
+          <span class="word-item" id="w-ADA">ADA</span>
+          <span class="word-item" id="w-BABBAGE">BABBAGE</span>
+          <span class="word-item" id="w-HOPPER">HOPPER</span>
+          <span class="word-item" id="w-ENIAC">ENIAC</span>
+        </div>
+      </section>
+
+      <!-- QUIZ SEQUENCIAL -->
+      <section class="game-card">
+        <h2 data-i18n="game2-title">🧠 Quiz Interativo (10 Perguntas)</h2>
+        
+        <div id="quiz-box">
+          <div class="quiz-progress" id="quiz-progress">Pergunta 1 de 10</div>
+          <div class="quiz-question-text" id="quiz-question">Carregando pergunta...</div>
+          <div class="quiz-options" id="quiz-options"></div>
+          <button class="next-btn" id="next-btn" onclick="nextQuestion()">Próxima Pergunta ➔</button>
+        </div>
+
+        <div id="quiz-result-box">
+          <h3 data-i18n="quiz-done">Quiz Concluído!</h3>
+          <p id="quiz-score-text" style="font-size: 1.2rem; margin-top: 0.5rem;"></p>
+          <button class="restart-btn" onclick="restartQuiz()" data-i18n="restart-btn">Reiniciar Quiz</button>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <footer>
+    <span data-i18n="footer-text">Desenvolvido por:</span> <strong>João Henrique Gonsavel da Silva Ricardo</strong> — <span data-i18n="footer-sub">História da Informática</span>
+  </footer>
+
+  <script>
+    /* -------------------------------------------------------------
+       TRADUÇÃO E IDIOMAS (PT / EN)
+    ------------------------------------------------------------- */
+    const translations = {
+      pt: {
+        "page-title": "História da Informática - Uma Jornada do Ábaco à Era Digital",
+        "main-title": "História da Informática",
+        "main-subtitle": "Do Ábaco aos Grandes Pioneiros da Era Digital e das Conexões Globais",
+        "author-prefix": "👨‍💻 Responsável pela criação:",
+        "read-history-btn": "📖 Ler história completa",
+        "close-details-btn": "✖ Fechar detalhes",
+        
+        "mod1-title": "Módulo 1: O Pai do Computador",
+        "mod1-name": "Charles Babbage (1791 – 1871)",
+        "mod1-text": "projetou o Motor Diferencial e o Motor Analítico. Suas ideias estabeleceram as bases da arquitetura computacional moderna.",
+        "mod1-det1": "Charles Babbage foi um matemático e inventor britânico. Frustrado com os frequentes erros humanos no cálculo de tabelas matemáticas manuais, concebeu o <strong>Motor Diferencial</strong> para automatizar esses cálculos usando engrenagens.",
+        "mod1-det2": "Mais tarde, idealizou o <strong>Motor Analítico</strong>, considerado o verdadeiro ancestral do computador. Esta máquina incluía uma Unidade Central de Processamento (o \"Moinho\"), memória (o \"Armazém\"), entrada de dados por cartões perfurados e capacidade de saída impressa.",
+
+        "mod2-title": "Módulo 2: A Primeira Programadora",
+        "mod2-name": "Ada Lovelace (1815 – 1852)",
+        "mod2-text": "escreveu o primeiro algoritmo da história projetado para ser executado por uma máquina mecânica.",
+        "mod2-det1": "Ada Lovelace foi uma matemática e escritora inglesa. Ao traduzir um artigo científico sobre o Motor Analítico de Babbage, acrescentou notas explicativas vastíssimas. Entre essas notas estava o <strong>Algoritmo das Aberturas de Bernoulli</strong>, o primeiro programa de computador do mundo.",
+        "mod2-det2": "Ela percebeu algo revolucionário para a época: que a máquina não serviria apenas para calcular números, mas poderia manipular qualquer símbolo, como notas musicais ou gráficos, antecipando a multimídia moderna.",
+
+        "mod3-title": "Módulo 3: O Pai da Ciência da Computação",
+        "mod3-name": "Alan Turing (1912 – 1954)",
+        "mod3-text": "formalizou os conceitos de algoritmo e inteligência artificial através da Máquina Teórica de Turing.",
+        "mod3-det1": "Alan Turing foi um matemático britânico genial. Durante a Segunda Guerra Mundial, trabalhou no centro secreto de Bletchley Park e desenvolveu a máquina eletromecânica \"Bombe\", responsável por decifrar os códigos da máquina nazista <strong>Enigma</strong>, salvando milhões de vidas.",
+        "mod3-det2": "Turing propôs o famoso \"Teste de Turing\" para avaliar se uma máquina pode exibir comportamento inteligente equivalente ao humano. É considerado universalmente o pai da Ciência da Computação Teórica.",
+
+        "mod4-title": "Módulo 4: A Era dos Gigantes Eletrônicos",
+        "mod4-text-pre": "O",
+        "mod4-name": "ENIAC (1945)",
+        "mod4-text-post": "inaugurou a era dos computadores eletrônicos de grande escala programáveis.",
+        "mod4-det1": "O ENIAC (Electronic Numerical Integrator and Computer) foi construído pelos cientistas John Mauchly e J. Presper Eckert na Universidade da Pensilvânia para o Exército dos EUA.",
+        "mod4-det2": "Tinha dimensões colossais: pesava 30 toneladas, ocupava um espaço de 167m² e utilizava cerca de 17.468 válvulas termiônicas. O trabalho de programação do ENIAC era realizado manualmente mudando de posição cabos e chaves por uma equipe pioneira de seis mulheres matemáticas.",
+
+        "mod5-title": "Módulo 5: Linguagens Modernas & Bugs",
+        "mod5-name": "Grace Hopper (1906 – 1992)",
+        "mod5-text": "criou o primeiro compilador e popularizou os termos \"Bug\" e \"Debugging\".",
+        "mod5-det1": "Grace Hopper foi contra-almirante da Marinha norte-americana e cientista da computação. Ela acreditava que linguagens de programação deveriam ser escritas em termos similares ao inglês, e não em código de máquina numérico.",
+        "mod5-det2": "Ela criou o primeiro compilador (A-0) e ajudou a desenvolver o <strong>COBOL</strong>, uma das linguagens comerciais mais usadas da história. Certo dia, removeu uma mariposa física que havia entrado no computador Mark II, colou-a no diário de bordo e documentou o primeiro \"bug\" real.",
+
+        "game1-title": "🧩 Caça-Palavras da Informática",
+        "game1-subtitle": "Clique nas letras para marcar os nomes dos pioneiros.",
+        "game2-title": "🧠 Quiz Interativo (10 Perguntas)",
+        "quiz-done": "Quiz Concluído!",
+        "restart-btn": "Reiniciar Quiz",
+        "next-btn-text": "Próxima Pergunta ➔",
+        "result-btn-text": "Ver Resultado Final 🏆",
+        "footer-text": "Desenvolvido por:",
+        "footer-sub": "História da Informática"
+      },
+      en: {
+        "page-title": "History of Computing - A Journey from the Abacus to the Digital Age",
+        "main-title": "History of Computing",
+        "main-subtitle": "From the Abacus to the Great Pioneers of the Digital Age and Global Connections",
+        "author-prefix": "👨‍💻 Created by:",
+        "read-history-btn": "📖 Read full story",
+        "close-details-btn": "✖ Close details",
+        
+        "mod1-title": "Module 1: The Father of the Computer",
+        "mod1-name": "Charles Babbage (1791 – 1871)",
+        "mod1-text": "designed the Difference Engine and the Analytical Engine. His ideas laid the foundations of modern computer architecture.",
+        "mod1-det1": "Charles Babbage was a British mathematician and inventor. Frustrated by frequent human errors in calculating manual mathematical tables, he conceived the <strong>Difference Engine</strong> to automate these calculations using gears.",
+        "mod1-det2": "Later, he designed the <strong>Analytical Engine</strong>, considered the true ancestor of the computer. This machine included a Central Processing Unit (the \"Mill\"), memory (the \"Store\"), punched card data input, and printed output capacity.",
+
+        "mod2-title": "Module 2: The First Programmer",
+        "mod2-name": "Ada Lovelace (1815 – 1852)",
+        "mod2-text": "wrote the first algorithm in history designed to be executed by a mechanical machine.",
+        "mod2-det1": "Ada Lovelace was an English mathematician and writer. When translating a scientific article about Babbage's Analytical Engine, she added vast explanatory notes. Among these notes was the <strong>Bernoulli Numbers Algorithm</strong>, the world's first computer program.",
+        "mod2-det2": "She realized something revolutionary for her time: that the machine would not only serve to calculate numbers, but could manipulate any symbol, such as musical notes or graphics, anticipating modern multimedia.",
+
+        "mod3-title": "Module 3: The Father of Computer Science",
+        "mod3-name": "Alan Turing (1912 – 1954)",
+        "mod3-text": "formalized the concepts of algorithm and artificial intelligence through the Turing Machine theoretical model.",
+        "mod3-det1": "Alan Turing was a brilliant British mathematician. During World War II, he worked at the secret Bletchley Park center and developed the \"Bombe\" electromechanical machine, responsible for deciphering the codes of the Nazi <strong>Enigma</strong> machine, saving millions of lives.",
+        "mod3-det2": "Turing proposed the famous \"Turing Test\" to evaluate whether a machine can exhibit intelligent behavior equivalent to a human. He is universally considered the father of Theoretical Computer Science.",
+
+        "mod4-title": "Module 4: The Era of Electronic Giants",
+        "mod4-text-pre": "The",
+        "mod4-name": "ENIAC (1945)",
+        "mod4-text-post": "inaugurated the era of large-scale programmable electronic computers.",
+        "mod4-det1": "The ENIAC (Electronic Numerical Integrator and Computer) was built by scientists John Mauchly and J. Presper Eckert at the University of Pennsylvania for the US Army.",
+        "mod4-det2": "It had colossal dimensions: it weighed 30 tons, occupied a space of 167m², and used about 17,468 thermionic valves. ENIAC's programming work was done manually by shifting cables and switches by a pioneering team of six women mathematicians.",
+
+        "mod5-title": "Module 5: Modern Languages & Bugs",
+        "mod5-name": "Grace Hopper (1906 – 1992)",
+        "mod5-text": "created the first compiler and popularized the terms \"Bug\" and \"Debugging\".",
+        "mod5-det1": "Grace Hopper was a US Navy rear admiral and computer scientist. She believed programming languages should be written in terms similar to English rather than numerical machine code.",
+        "mod5-det2": "She created the first compiler (A-0) and helped develop <strong>COBOL</strong>, one of the most widely used commercial languages in history. One day, she removed a physical moth that had gotten into the Mark II computer, taped it into the logbook, and documented the first actual \"bug\".",
+
+        "game1-title": "🧩 Computer Word Search",
+        "game1-subtitle": "Click on the letters to mark the names of the pioneers.",
+        "game2-title": "🧠 Interactive Quiz (10 Questions)",
+        "quiz-done": "Quiz Completed!",
+        "restart-btn": "Restart Quiz",
+        "next-btn-text": "Next Question ➔",
+        "result-btn-text": "View Final Result 🏆",
+        "footer-text": "Developed by:",
+        "footer-sub": "History of Computing"
+      }
+    };
+
+    const quizDataPt = [
+      {
+        q: "1. Quem é considerado o 'Pai do Computador' por projetar o Motor Analítico?",
+        options: ["Alan Turing", "Charles Babbage", "Bill Gates", "Steve Jobs"],
+        answer: 1
+      },
+      {
+        q: "2. Quem escreveu o primeiro algoritmo para ser processado por uma máquina?",
+        options: ["Grace Hopper", "Marie Curie", "Ada Lovelace", "Margaret Hamilton"],
+        answer: 2
+      },
+      {
+        q: "3. Qual cientista ajudou a quebrar a máquina de criptografia 'Enigma' na 2ª Guerra?",
+        options: ["Alan Turing", "John von Neumann", "Tim Berners-Lee", "Nikola Tesla"],
+        answer: 0
+      },
+      {
+        q: "4. O ENIAC (1945) utilizava qual tecnologia principal de processamento?",
+        options: ["Transistores", "Microprocessadores", "Válvulas Termiônicas", "Chips de Silício"],
+        answer: 2
+      },
+      {
+        q: "5. Quem popularizou o termo 'Bug' ao encontrar uma mariposa travando um computador?",
+        options: ["Ada Lovelace", "Grace Hopper", "Joan Clarke", "Hedy Lamarr"],
+        answer: 1
+      },
+      {
+        q: "6. Qual foi um dos primeiros instrumentos mecânicos de cálculo criados pela humanidade?",
+        options: ["Ábaco", "Calculadora HP", "Pascalina", "ENIAC"],
+        answer: 0
+      },
+      {
+        q: "7. Quem propôs a arquitetura padrão de memória e processamento usada até hoje?",
+        options: ["Alan Turing", "John von Neumann", "Steve Wozniak", "Linus Torvalds"],
+        answer: 1
+      },
+      {
+        q: "8. A substituição das válvulas por transistores marcou qual geração de computadores?",
+        options: ["1ª Geração", "2ª Geração", "3ª Geração", "4ª Geração"],
+        answer: 1
+      },
+      {
+        q: "9. Quem foi o criador da World Wide Web (WWW) em 1989?",
+        options: ["Tim Berners-Lee", "Mark Zuckerberg", "Bill Gates", "Alan Turing"],
+        answer: 0
+      },
+      {
+        q: "10. Qual componente reuniu milhares de transistores em uma pequena placa de silício?",
+        options: ["Válvula", "Cartão Perfurado", "Microprocessador / Chip", "Relé Eletrônico"],
+        answer: 2
+      }
+    ];
+
+    const quizDataEn = [
+      {
+        q: "1. Who is considered the 'Father of the Computer' for designing the Analytical Engine?",
+        options: ["Alan Turing", "Charles Babbage", "Bill Gates", "Steve Jobs"],
+        answer: 1
+      },
+      {
+        q: "2. Who wrote the first algorithm to be processed by a machine?",
+        options: ["Grace Hopper", "Marie Curie", "Ada Lovelace", "Margaret Hamilton"],
+        answer: 2
+      },
+      {
+        q: "3. Which scientist helped break the 'Enigma' encryption machine in WWII?",
+        options: ["Alan Turing", "John von Neumann", "Tim Berners-Lee", "Nikola Tesla"],
+        answer: 0
+      },
+      {
+        q: "4. What main processing technology did ENIAC (1945) use?",
+        options: ["Transistors", "Microprocessors", "Thermionic Valves", "Silicon Chips"],
+        answer: 2
+      },
+      {
+        q: "5. Who popularized the term 'Bug' after finding a moth crashing a computer?",
+        options: ["Ada Lovelace", "Grace Hopper", "Joan Clarke", "Hedy Lamarr"],
+        answer: 1
+      },
+      {
+        q: "6. What was one of the first mechanical calculation instruments created by humanity?",
+        options: ["Abacus", "HP Calculator", "Pascaline", "ENIAC"],
+        answer: 0
+      },
+      {
+        q: "7. Who proposed the standard memory and processing architecture used to this day?",
+        options: ["Alan Turing", "John von Neumann", "Steve Wozniak", "Linus Torvalds"],
+        answer: 1
+      },
+      {
+        q: "8. The replacement of valves by transistors marked which generation of computers?",
+        options: ["1st Generation", "2nd Generation", "3rd Generation", "4th Generation"],
+        answer: 1
+      },
+      {
+        q: "9. Who was the creator of the World Wide Web (WWW) in 1989?",
+        options: ["Tim Berners-Lee", "Mark Zuckerberg", "Bill Gates", "Alan Turing"],
+        answer: 0
+      },
+      {
+        q: "10. Which component gathered thousands of transistors onto a small silicon board?",
+        options: ["Valve", "Punched Card", "Microprocessor / Chip", "Electronic Relay"],
+        answer: 2
+      }
+    ];
+
+    let currentLang = 'pt';
+    let isDarkMode = true;
+
+    function toggleTheme() {
+      isDarkMode = !isDarkMode;
+      const htmlRoot = document.getElementById('html-root');
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      
+      if (isDarkMode) {
+        htmlRoot.classList.remove('light-theme');
+        themeBtn.textContent = currentLang === 'pt' ? '☀️ Modo Claro' : '☀️ Light Mode';
+      } else {
+        htmlRoot.classList.add('light-theme');
+        themeBtn.textContent = currentLang === 'pt' ? '🌙 Modo Escuro' : '🌙 Dark Mode';
+      }
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'pt' ? 'en' : 'pt';
+      const langBtn = document.getElementById('lang-toggle-btn');
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      
+      if (currentLang === 'en') {
+        langBtn.textContent = '🇧🇷 Português';
+        themeBtn.textContent = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+      } else {
+        langBtn.textContent = '🇬🇧 English';
+        themeBtn.textContent = isDarkMode ? '☀️ Modo Claro' : '🌙 Modo Escuro';
+      }
+
+      // Atualiza textos estáticos via data-i18n
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[currentLang][key]) {
+          el.innerHTML = translations[currentLang][key];
+        }
+      });
+
+      // Recarrega o quiz no idioma atual mantendo o progresso/estado
+      loadQuestion();
+    }
+
+    /* -------------------------------------------------------------
+       1. EXPANSÃO DOS MÓDULOS (LADO ESQUERDO)
+    ------------------------------------------------------------- */
+    function toggleDetails(id) {
+      const detailsElement = document.getElementById(id);
+      detailsElement.classList.toggle('open');
+      
+      const btn = detailsElement.previousElementSibling;
+      if (detailsElement.classList.contains('open')) {
+        btn.textContent = translations[currentLang]["close-details-btn"];
+      } else {
+        btn.textContent = translations[currentLang]["read-history-btn"];
+      }
+    }
+
+    /* -------------------------------------------------------------
+       2. LÓGICA DO CAÇA-PALAVRAS
+    ------------------------------------------------------------- */
+    const gridMatrix = [
+      ['T','U','R','I','N','G','A','B','C','D'],
+      ['E','F','G','H','I','J','K','L','M','N'],
+      ['O','P','A','D','A','Q','R','S','T','U'],
+      ['V','W','X','Y','Z','A','B','C','D','E'],
+      ['F','G','H','O','P','P','E','R','I','J'],
+      ['K','L','M','N','O','P','Q','R','S','T'],
+      ['E','N','I','A','C','U','V','W','X','Y'],
+      ['Z','A','B','C','D','E','F','G','H','I'],
+      ['B','A','B','B','A','G','E','J','K','L'],
+      ['M','N','O','P','Q','R','S','T','U','V']
+    ];
+
+    const wordsToFind = {
+      'TURING': [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
+      'ADA': [[2,2],[2,3],[2,4]],
+      'HOPPER': [[4,3],[4,4],[4,5],[4,6],[4,7],[4,8]],
+      'ENIAC': [[6,0],[6,1],[6,2],[6,3],[6,4]],
+      'BABBAGE': [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,6]]
+    };
+
+    let selectedCells = [];
+    const wsGrid = document.getElementById('ws-grid');
+
+    gridMatrix.forEach((row, rIdx) => {
+      row.forEach((char, cIdx) => {
+        const cell = document.createElement('div');
+        cell.classList.add('letter-cell');
+        cell.textContent = char;
+        cell.dataset.row = rIdx;
+        cell.dataset.col = cIdx;
+        cell.addEventListener('click', () => toggleCell(cell, rIdx, cIdx));
+        wsGrid.appendChild(cell);
+      });
+    });
+
+    function toggleCell(cell, r, c) {
+      if (cell.classList.contains('found')) return;
+
+      const idx = selectedCells.findIndex(item => item.r === r && item.c === c);
+      if (idx > -1) {
+        selectedCells.splice(idx, 1);
+        cell.classList.remove('selected');
+      } else {
+        selectedCells.push({r, c, cell});
+        cell.classList.add('selected');
+      }
+      checkWords();
+    }
+
+    function checkWords() {
+      Object.keys(wordsToFind).forEach(word => {
+        const coords = wordsToFind[word];
+        const allMatched = coords.every(coord => 
+          selectedCells.some(s => s.r === coord[0] && s.c === coord[1])
+        );
+
+        if (allMatched) {
+          coords.forEach(coord => {
+            const match = selectedCells.find(s => s.r === coord[0] && s.c === coord[1]);
+            if (match) {
+              match.cell.classList.remove('selected');
+              match.cell.classList.add('found');
+            }
+          });
+          document.getElementById(`w-${word}`).classList.add('found');
+        }
+      });
+    }
+
+    /* -------------------------------------------------------------
+       3. LÓGICA DO QUIZ SEQUENCIAL (Passo a Passo)
+    ------------------------------------------------------------- */
+    let currentQuestion = 0;
+    let score = 0;
+
+    const quizProgressEl = document.getElementById('quiz-progress');
+    const quizQuestionEl = document.getElementById('quiz-question');
+    const quizOptionsEl = document.getElementById('quiz-options');
+    const nextBtn = document.getElementById('next-btn');
+    const quizBox = document.getElementById('quiz-box');
+    const quizResultBox = document.getElementById('quiz-result-box');
+    const quizScoreText = document.getElementById('quiz-score-text');
+
+    function loadQuestion() {
+      const quizData = currentLang === 'pt' ? quizDataPt : quizDataEn;
+      if (currentQuestion >= quizData.length) currentQuestion = 0;
+      
+      const q = quizData[currentQuestion];
+      quizProgressEl.textContent = currentLang === 'pt' 
+        ? `Pergunta ${currentQuestion + 1} de ${quizData.length}`
+        : `Question ${currentQuestion + 1} of ${quizData.length}`;
+      quizQuestionEl.textContent = q.q;
+      quizOptionsEl.innerHTML = '';
+      nextBtn.style.display = 'none';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.classList.add('quiz-btn');
+        btn.textContent = opt;
+        btn.onclick = () => selectOption(idx, q.answer);
+        quizOptionsEl.appendChild(btn);
+      });
+    }
+
+    function selectOption(selectedIdx, correctIdx) {
+      const buttons = quizOptionsEl.querySelectorAll('.quiz-btn');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedIdx === correctIdx) {
+        buttons[selectedIdx].classList.add('correct');
+        score++;
+      } else {
+        buttons[selectedIdx].classList.add('wrong');
+        buttons[correctIdx].classList.add('correct');
+      }
+
+      const quizData = currentLang === 'pt' ? quizDataPt : quizDataEn;
+      if (currentQuestion < quizData.length - 1) {
+        nextBtn.textContent = translations[currentLang]["next-btn-text"];
+      } else {
+        nextBtn.textContent = translations[currentLang]["result-btn-text"];
+      }
+      nextBtn.style.display = 'block';
+    }
+
+    function nextQuestion() {
+      const quizData = currentLang === 'pt' ? quizDataPt : quizDataEn;
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const quizData = currentLang === 'pt' ? quizDataPt : quizDataEn;
+      quizBox.style.display = 'none';
+      quizResultBox.style.display = 'block';
+      quizScoreText.textContent = currentLang === 'pt'
+        ? `Você acertou ${score} de ${quizData.length} perguntas! 🎉`
+        : `You got ${score} out of ${quizData.length} questions right! 🎉`;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      score = 0;
+      quizResultBox.style.display = 'none';
+      quizBox.style.display = 'block';
+      loadQuestion();
+    }
+
+    // Inicializa a primeira pergunta do quiz ao carregar a página
+    loadQuestion();
+  </script>
+</body>
+</html>
