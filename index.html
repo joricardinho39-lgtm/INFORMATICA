@@ -63,6 +63,8 @@
       display: flex;
       flex-direction: column;
       transition: background 0.3s ease, color 0.3s ease;
+      position: relative;
+      overflow-x: hidden;
     }
 
     header {
@@ -397,6 +399,83 @@
 
     footer strong {
       color: var(--primary-color);
+    }
+
+    /* Estilos dos Balões e Mensagem de Vitória */
+    .balloon-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+      overflow: hidden;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -120px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      animation: floatUp 4s ease-in forwards;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -12px;
+      left: 23px;
+      width: 2px;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) rotate(20deg);
+        opacity: 0.8;
+      }
+    }
+
+    .congrats-banner {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: linear-gradient(135deg, #10b981, #00f0ff);
+      color: #000;
+      padding: 2rem 3rem;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.8);
+      text-align: center;
+      font-size: 2.2rem;
+      font-weight: bold;
+      z-index: 10000;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      pointer-events: auto;
+    }
+
+    .congrats-banner button {
+      margin-top: 1rem;
+      padding: 0.5rem 1.5rem;
+      font-size: 1rem;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @keyframes popIn {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+      }
     }
 
     @media (max-width: 900px) {
@@ -821,15 +900,17 @@
       ['M','N','O','P','Q','R','S','T','U','V']
     ];
 
+    /* Ajuste realizado em HOPPER para mapear apenas [4,3] ate [4,7] */
     const wordsToFind = {
       'TURING': [[0,0],[0,1],[0,2],[0,3],[0,4],[0,5]],
       'ADA': [[2,2],[2,3],[2,4]],
-      'HOPPER': [[4,3],[4,4],[4,5],[4,6],[4,7],[4,8]],
+      'HOPPER': [[4,3],[4,4],[4,5],[4,6],[4,7]],
       'ENIAC': [[6,0],[6,1],[6,2],[6,3],[6,4]],
       'BABBAGE': [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,6]]
     };
 
     let selectedCells = [];
+    let foundWordsCount = 0;
     const wsGrid = document.getElementById('ws-grid');
 
     gridMatrix.forEach((row, rIdx) => {
@@ -860,6 +941,9 @@
 
     function checkWords() {
       Object.keys(wordsToFind).forEach(word => {
+        const wordElement = document.getElementById(`w-${word}`);
+        if (wordElement.classList.contains('found')) return;
+
         const coords = wordsToFind[word];
         const allMatched = coords.every(coord => 
           selectedCells.some(s => s.r === coord[0] && s.c === coord[1])
@@ -873,9 +957,45 @@
               match.cell.classList.add('found');
             }
           });
-          document.getElementById(`w-${word}`).classList.add('found');
+          wordElement.classList.add('found');
+          foundWordsCount++;
+
+          if (foundWordsCount === Object.keys(wordsToFind).length) {
+            triggerVictory();
+          }
         }
       });
+    }
+
+    /* Função para disparar balões e banner de parabéns ao finalizar o caça-palavras */
+    function triggerVictory() {
+      const colors = ['#ff0055', '#00f0ff', '#ffb703', '#10b981', '#7000ff', '#ff00b7'];
+      const balloonContainer = document.createElement('div');
+      balloonContainer.classList.add('balloon-container');
+
+      for (let i = 0; i < 40; i++) {
+        const balloon = document.createElement('div');
+        balloon.classList.add('balloon');
+        balloon.style.left = `${Math.random() * 95}%`;
+        balloon.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        balloon.style.animationDelay = `${Math.random() * 2}s`;
+        balloon.style.animationDuration = `${3 + Math.random() * 3}s`;
+        balloonContainer.appendChild(balloon);
+      }
+
+      const banner = document.createElement('div');
+      banner.classList.add('congrats-banner');
+      banner.innerHTML = `
+        <p>🎉 Parabéns você conseguiu! 🎉</p>
+        <button onclick="this.parentElement.remove()">Fechar</button>
+      `;
+
+      document.body.appendChild(balloonContainer);
+      document.body.appendChild(banner);
+
+      setTimeout(() => {
+        balloonContainer.remove();
+      }, 7000);
     }
 
     /* -------------------------------------------------------------
